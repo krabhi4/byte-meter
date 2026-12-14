@@ -69,7 +69,11 @@ function calculateDataUsage(values: z.infer<typeof formSchema>): string {
 const HomeForm = () => {
   const [dataUsage, setDataUsage] = useState<string | null>(null);
 
-  const form = useForm<z.infer<typeof formSchema>>({
+  const form = useForm<
+    z.input<typeof formSchema>,
+    unknown,
+    z.output<typeof formSchema>
+  >({
     resolver: zodResolver(formSchema),
     defaultValues: {
       speedUnit: 'Mbps',

@@ -1,0 +1,4 @@
+minimumReleaseAgeExclude:
+  - '@hookform/resolvers@7.0.16'
+overrides:
+  next>postcss: ^8.5.34
